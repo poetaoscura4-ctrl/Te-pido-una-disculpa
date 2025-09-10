@@ -1,0 +1,98 @@
+<DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+ 
+  <title>Cuanto tiempo</title>
+  <style>
+    body {
+      background-image: url("b.jpeg");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-color: rgb(32, 29, 29);
+      display: flex;
+      flex-direction: column; 
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .carta {
+      padding: 20px;
+      width: 500px;
+      height: 260px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      border-radius: 20px;
+      background-color: rgba(37, 37, 33, 0.85);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px; 
+    }
+
+    #tex {
+      font-size: 22px;
+      font-weight: bold;
+      color: #d2c6c6;
+      border-right: 2px solid rgb(179, 173, 173);
+      overflow-wrap: break-word;
+      white-space: normal;
+      text-align: center;
+    }
+     #miAudio {
+      position: absolute;  
+      top: 510px;          
+      left: 600px; 
+        
+    }
+    #miAudio::-webkit-media-controls-panel {
+      background: linear-gradient(to right, rgb(222, 157, 61), rgb(103, 103, 182));
+    }
+    #miAudio::-webkit-media-controls-play-button {
+      background-color: #ffffff;
+      border-radius: 50%;
+    }
+    img
+    {
+     width: 50px;
+     animation: latido 5s ease-in-out infinite;
+    }
+    @keyframes latido
+    {
+      0%{transform:scale(1.2)}
+      20% {transform: scale(1.3);}
+       40% {transform: scale(1.6);}
+        60% {transform: scale(1.5);}
+         80% {transform: scale(1.4);}
+          100% {transform: scale(1.2);}
+    }
+  
+  </style>
+</head>
+<body>
+  <div class="carta">
+    <div id="tex"></div>
+    </div>
+
+      <img src="cora.png" alt="Corazón">
+
+<div class="au">
+      
+  <script>
+    
+    const escritura="Hola, ¿cómo has estado?,tal vez te preguntes porque hice estos, y la verdad quiero ofrecer una disculpa, que no te puedo decir en persona, y lo lamento no queria alejarme de ti pero sabia que ya no me ibas a querer hablarme despues de haberte tratado de la manera en el que lo hice, lo lamento mucho, la verdad quisiera volver a hablar con tigo, porque me gusta, peor se que ya no tengo ningun derecho";
+    let i = 0;
+
+    function escri() {
+      if (i < escritura.length) {
+        document.getElementById("tex").textContent += escritura.charAt(i);
+        i++;
+        setTimeout(escri, 50);
+      }
+    }
+    escri();
+  </script>
+</body>
+</html>
